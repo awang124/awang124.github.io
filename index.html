@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Viewport configuration for responsive layout across desktop, tablet, and mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8" />
+  <title>Andy Wang — Applied Mathematics &amp; Statistics | Johns Hopkins University</title>
+  <!-- Tailwind CSS CDN for responsive spacing, typography, and layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter & Georgia/Libre Baskerville font pairing for crisp academic readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Academic visual design tokens matching the reference layout */
+    :root {
+      --bg-page: #ffffff;
+      --bg-subtle: #fafafa;
+      --border-hairline: #e5e7eb;
+      --border-rule: #374151;
+      --text-primary: #1f2937;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --link-blue: #1d6fa5;
+      --link-hover: #134e78;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Serif headings for a classic academic profile aesthetic */
+    .academic-heading {
+      font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+      color: #1f2937;
+      letter-spacing: -0.015em;
+    }
+
+    /* Section divider rule under major headings */
+    .section-rule {
+      border-bottom: 2px solid #4b5563;
+      padding-bottom: 0.35rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Entry separator for list items */
+    .entry-divider {
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    /* Academic link styling */
+    .acad-link {
+      color: var(--link-blue);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .acad-link:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    /* Navigation tab state */
+    .nav-btn {
+      position: relative;
+      padding-bottom: 0.25rem;
+      transition: color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn.active {
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .nav-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -14px;
+      height: 2px;
+      background-color: #1f2937;
+    }
+
+    /* CV document sheet styling to mirror the PDF viewer frame in the reference */
+    .cv-sheet {
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Toast / status banner for interactive link placeholders */
+    #status-toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-gray-800">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 w-full bg-white border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <!-- Left brand/home link -->
+      <button
+        type="button"
+        id="brand-home-btn"
+        onclick="switchView('home')"
+        class="text-left text-sm sm:text-base font-medium text-gray-800 hover:text-gray-950 focus:outline-none truncate"
+      >
+        Andy Wang <span class="text-gray-400 mx-1">|</span> <span>Home</span>
+      </button>
+
+      <!-- Right navigation tabs -->
+      <nav aria-label="Primary Navigation" class="flex items-center space-x-4 sm:space-x-7 text-sm">
+        <button
+          type="button"
+          data-nav="research"
+          onclick="switchView('research')"
+          class="nav-btn text-gray-600 hover:text-gray-900 focus:outline-none py-1"
+        >
+          Research
+        </button>
+        <button
+          type="button"
+          data-nav="cv"
+          onclick="switchView('cv')"
+          class="nav-btn text-gray-600 hover:text-gray-900 focus:outline-none py-1"
+        >
+          CV
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Two-Column Academic Layout -->
+  <div class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div class="flex flex-col md:flex-row items-start gap-8 lg:gap-12">
+
+      <!-- Left Sidebar Profile Card -->
+      <aside class="w-full md:w-56 lg:w-60 shrink-0 flex flex-col items-center md:items-start text-center md:text-left">
+        <!-- Circular Portrait Placeholder with clean SVG/photo fallback -->
+        <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden border border-gray-200 bg-gray-100 flex items-center justify-center mb-4 shadow-sm">
+          <img
+            src="./tux.jfif"
+            alt="Portrait of Andy Wang"
+            onerror="this.onerror=null; this.src='https://placehold.co/320x320/e5e7eb/374151?text=Andy+Wang';"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- Name & Role -->
+        <h1 class="text-xl font-bold text-gray-900 leading-snug">Andy Wang</h1>
+        <p class="text-xs sm:text-sm text-gray-600 mt-1 leading-relaxed">
+          B.S./M.S.E. Student in Applied Mathematics &amp; Statistics
+        </p>
+
+        <!-- Location & Institution -->
+        <ul class="mt-4 space-y-1.5 text-xs sm:text-sm text-gray-700 w-full">
+          <li class="flex items-center justify-center md:justify-start gap-2">
+            <!-- Map Pin SVG -->
+            <svg class="w-4 h-4 text-gray-700 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            <span>Baltimore, MD</span>
+          </li>
+          <li class="flex items-center justify-center md:justify-start gap-2">
+            <!-- Institution / Pin SVG -->
+            <svg class="w-4 h-4 text-gray-700 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+            </svg>
+            <span>Johns Hopkins University</span>
+          </li>
+        </ul>
+
+        <!-- Contact & Academic Links -->
+        <ul class="mt-4 pt-3 border-t border-gray-100 space-y-2 text-xs sm:text-sm w-full">
+          <li class="flex items-center justify-center md:justify-start gap-2">
+            <!-- Email Icon -->
+            <svg class="w-4 h-4 text-gray-700 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+            <a href="mailto:awang124@jh.edu" class="acad-link truncate">awang124@jh.edu</a>
+          </li>
+          <li class="flex items-center justify-center md:justify-start gap-2">
+            <!-- GitHub Icon -->
+            <svg class="w-4 h-4 text-gray-800 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <a href="https://github.com/awang124" target="_blank" rel="noopener noreferrer" class="acad-link">GitHub</a>
+          </li>
+          <li class="flex items-center justify-center md:justify-start gap-2">
+            <!-- LinkedIn Icon -->
+	    <svg class="w-4 h-4 text-gray-800 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+  	    </svg>
+            <a href="https://linkedin.com/in/awang124" target="_blank" rel="noopener noreferrer" class="acad-link">LinkedIn</a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Dynamic View Area -->
+      <main id="main-content" class="flex-1 min-w-0 w-full">
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: HOME ('Andy Wang | Home')                        -->
+        <!-- ========================================================= -->
+        <section id="view-home" class="view-panel space-y-8">
+
+          <!-- About -->
+          <div>
+            <h2 class="academic-heading text-2xl sm:text-3xl font-bold section-rule">About</h2>
+            <p class="text-sm sm:text-base text-gray-800" style="text-align: justify;">
+              I am a fourth-year B.S./M.S.E. student in Applied Mathematics and Statistics, with an additional major in Computer Science, at Johns Hopkins University, advised by Profs.
+              <a href="https://engineering.jhu.edu/faculty/mario-micheli" style="color: blue;" target="_blank" rel="noopener noreferrer">Mario Micheli</a> and
+              <a href="https://engineering.jhu.edu/faculty/sergey-kushnarev" style="color: blue;" target="_blank" rel="noopener noreferrer">Sergey Kushnarev</a>.
+	      My academic interests include spatial statistics, Bayesian nonparametrics, and statistical image analysis.
+            </p>
+          </div>
+
+          <!-- Research Overview -->
+          <div>
+            <h2 class="academic-heading text-2xl sm:text-3xl font-bold section-rule">Research Overview</h2>
+            <p class="text-sm sm:text-base text-gray-800 mb-4" style="text-align: justify;">
+              My current methodological research focuses on Bayesian inference for spatial and visual systems. I am developing a
+	      spatial generative model coupling a stationary Gaussian process (GP) with a smooth domain warping via Large Deformation
+	      Diffeomorphic Metric Mapping (LDDMM) to induce a nonstationary GP, and designing an optical flow estimation framework merging
+	      classical pyramidal algorithms with iterated extended Kalman filtering (IEKF). Previously, I conducted applied research with Hopkins'
+	      <a href="https://sports-analytics.cs.jhu.edu" style="color: blue;" target="_blank" rel="noopener noreferrer">Sports Analytics Research Group</a> and
+	      <a href="https://lcicm.jhmi.edu" style="color: blue;" target="_blank" rel="noopener noreferrer">Laboratory of Computational Intensive Care Medicine</a>,
+	      respectively focusing on statistical validation of pitch tipping in baseball analytics, and
+	      heart-rate variability (HRV) clustering for traumatic brain injury (TBI) phenotype discovery.
+	      See my <a href="#view-research" onclick="event.preventDefault(); switchView('research')" style="color: blue;">Research</a> page for details.
+            </p>
+          </div>
+
+          <!-- Education -->
+          <div>
+            <h2 class="academic-heading text-2xl sm:text-3xl font-bold section-rule">Education</h2>
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="space-y-4 text-sm sm:text-base text-gray-800 flex-1">
+                <div>
+                  <div class="font-semibold text-gray-900">Johns Hopkins University <span class="font-normal text-gray-600">&mdash; Baltimore, MD</span></div>
+                  <div>M.S.E. in Applied Mathematics and Statistics <span class="text-gray-600">&mdash; Aug 2026 &ndash; Expected May 2027</span></div>
+                  <div class="text-sm text-gray-700 mt-0.5">
+                    Thesis: Large Deformation Diffeomorphisms for Nonstationary Spatial Gaussian Process Regression<br>
+                    Advisor: Dr. Sergey Kushnarev
+                  </div>
+                </div>
+                <div>
+                  <div class="font-semibold text-gray-900">Johns Hopkins University <span class="font-normal text-gray-600">&mdash; Baltimore, MD</span></div>
+                  <div>B.S. in Applied Mathematics and Statistics <span class="text-gray-600">&mdash; Aug 2023 &ndash; Expected May 2027</span></div>
+                  <div class="text-sm text-gray-700 mt-0.5">GPA: 3.83 / 4.00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: RESEARCH (Four Research Experiences List)     -->
+        <!-- ========================================================= -->
+        <section id="view-research" class="view-panel hidden space-y-6">
+          <h2 class="academic-heading text-2xl sm:text-3xl font-bold section-rule">Research</h2>
+
+          <div class="divide-y divide-gray-200 border-t border-b border-gray-200">
+            <!-- Research Item 1 -->
+            <article class="py-5 space-y-1.5">
+              <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+                Large Deformation Diffeomorphisms for Nonstationary Spatial Gaussian Process Regression
+                <span class="text-xs sm:text-sm font-normal text-gray-700">
+                  Master&rsquo;s Thesis Research, Advisor: Dr. Sergey Kushnarev, Aug 2026 &ndash; Expected May 2027
+                  <a href="./proposal.pdf" style="color: blue;" target="_blank" rel="noopener noreferrer">[Proposal]</a>
+		</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-700 leading-relaxed" style="text-align: justify;">
+		Gaussian process (GP) regression is ubiquitous in spatial statistics and machine learning, due largely
+		to its flexibility and natural uncertainty quantification. Most GP modeling, however, is limited to
+		stationary covariance kernels, i.e. dependence between observations is assumed translation-invariant,
+		a property routinely violated in real spatial data, thus prompting nonstationary GPs. Manual construction
+		of nonstationary covariance kernels often requires intimate familiarity with specific spatial
+		domains. Many approaches bypass this by introducing a domain warping ϕ, but they often return
+		a point estimate for ϕ and make no guarantee that it is geometrically sound. In particular,
+		none of these approaches provide both full Bayesian uncertainty over ϕ and a guarantee that
+		it is a diffeomorphism, necessities for informed downstream decision-making and robustness to
+		complex spatial domains. Large Deformation Diffeomorphic Metric Mapping (LDDMM) generates
+		deformations as geodesic flows of time-varying velocity fields in a reproducing kernel Hilbert
+		space (RKHS), and always returns a diffeomorphism. I aim to integrate LDDMM into a stationary GP,
+		which induces a nonstationary GP, and provides full Bayesian inference over both ϕ and kernel hyperparameters θ.
+	      </p>
+            </article>
+
+            <!-- Research Item 2 -->
+            <article class="py-5 space-y-1.5">
+              <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+                Probabilistic Pyramidal Optical Flow via Iterated Extended Kalman Filtering over Resolutions
+                <span class="text-xs sm:text-sm font-normal text-gray-700">
+                  Undergraduate Research, Advisor: Dr. Mario Micheli, Aug 2025 &ndash; Nov 2026
+                  <a href="https://arxiv.org/abs/2611.39873" style="color: blue;" target="_blank" rel="noopener noreferrer">[Preprint]</a>
+                  <a href="./poster1.pdf" style="color: blue;" target="_blank" rel="noopener noreferrer">[Poster]</a>
+                  <a href="https://github.com/awang124/optical-flow" style="color: blue;" target="_blank" rel="noopener noreferrer">[Code]</a>
+		</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-700 leading-relaxed" style="text-align: justify;">
+                Accurate motion perception and interpretation are central components of modern
+		computer vision systems, with applications throughout science and engineering.
+		Optical flow estimation is the mathematical computation of motion fields
+		from sequential pairs of images in a video. Classical algorithms give
+		deterministic point estimates, while deep learning models capable of uncertainty-aware
+		estimation are data-intensive black boxes. The domain of structurally transparent
+		probabilistic optical flow methods remains underdeveloped. We discuss two
+		popular pyramidal optical flow algorithms&mdash;Lucas-Kanade and Farnebäck&mdash;and
+		recognize that their recursion across image resolution levels parallels the recursion
+		of the iterated extended Kalman filter (IEKF) traditionally across timesteps. We
+		embed these algorithms within a modified IEKF to produce two novel probabilistic
+		optical flow algorithms&mdash;Probabilistic Lucas-Kanade (PLK) and Probabilistic
+		Farnebäck (PFB). For each of these, we develop three variants tailored to different
+		assumptions; their respective measurement models are constructed using
+		zeroth-order intensity constancy, first-order gradient constancy, and a combined
+		formulation. We discuss an adaptive noise covariance estimation heuristic using
+		measurement residuals for outlier and occlusion rejection. We evaluate our
+		algorithms on the MPI-Sintel and KITTI-2015 benchmark datasets, and achieve
+		substantial endpoint and F1 error reductions over classical baselines. Our methods
+		also natively produce full flow covariance matrices, providing geometrically
+		interpretable estimates of model confidence and spatial conditioning.
+	      </p>
+            </article>
+
+            <!-- Research Item 3 -->
+            <article class="py-5 space-y-1.5">
+              <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+                Automated Detection of Baseball Pitch Tips via Pose Estimation and Statistical Modeling
+                <span class="text-xs sm:text-sm font-normal text-gray-700">
+                  Undergraduate Research, Sports Analytics Research Group, Aug 2025 &ndash; May 2026
+                  <a href="./poster2.pdf" style="color: blue;" target="_blank" rel="noopener noreferrer">[Poster]</a>
+                  <a href="https://github.com/awang124/pitch-tipping" style="color: blue;" target="_blank" rel="noopener noreferrer">[Code]</a>
+		</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-700 leading-relaxed" style="text-align: justify;">
+		Pitch tipping in baseball occurs when a pitcher unintentionally
+		reveals which pitch is to be thrown (fastball or off-speed)
+		through subtle mechanical differences during windup. If an
+		opposing team identifies these distinguishing behaviors, their
+		batters can adjust their stances and swings, having potentially
+		game-altering effects. Despite its impact, systematic detection
+		of pitch tips largely relies on manual frame-by-frame analysis
+		of pitch videos by coaches, a subjective,
+		time-consuming, often inconsistent endeavor.
+		We introduce PitchVision, a dashboard which processes pitch
+		videos and mathematically identifies mechanical differences
+		most effective at discriminating between pitch classes. It:
+	      </p>
+	      <ul class="text-xs sm:text-sm text-gray-700 leading-relaxed list-disc pl-5 space-y-0.5">
+  		<li>Automates extraction of pitcher motion information using
+		    skeletal pose estimation and baseball glove tracking.</li>
+  		<li>Visualizes different pitch deliveries with spatial and temporal
+		    alignment for easy manual tip detection and verification.</li>
+  		<li>Quantifies motion differences via engineering of kinematic
+		    features: various positions, velocities, angles, etc.</li>
+		<li>Identifies most discriminating features between fastballs and
+		    off-speed pitches using statistical tests and ML models.</li>
+		<li>Provides a unified interface for users to analyze their own
+		    pitch videos and receive clear interpretable results.</li>
+	      </ul>
+            </article>
+
+            <!-- Research Item 4 -->
+            <article class="py-5 space-y-1.5">
+              <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+                Traumatic Brain Injury Phenotype Discovery via Heart-Rate Variability Time Series Clusters
+                <span class="text-xs sm:text-sm font-normal text-gray-700">
+                  Undergraduate Research, Laboratory of Computational Intensive Care Medicine, Aug 2024 &ndash; May 2025
+                  <a href="https://github.com/rapuris/HRV_TBI" style="color: blue;" target="_blank" rel="noopener noreferrer">[Code]</a>
+		</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-700 leading-relaxed" style="text-align: justify;">
+              	Traumatic brain injury (TBI) frequently disrupts central autonomic network regulation, impairing the delicate balance
+		between sympathetic and parasympathetic nervous system activity. Because cardiac rhythm is continuously modulated by
+		brainstem and cortical autonomic pathways, acute intracranial trauma manifests directly as measurable alterations in
+		beat-to-beat heart rate variability (HRV). Despite this physiological link, standard neurocritical care relies largely
+		on static structural imaging and coarse clinical scores, overlooking subtle autonomic signatures that distinguish
+		underlying injury mechanisms and secondary complication risks. Capturing longitudinal HRV trajectories offers
+		insight into neurocardiac coupling, enabling the stratification of heterogeneous TBI populations into clinically
+		meaningful phenotypes for targeted intervention and outcome prediction. We compute HRV for MIMIC-III TBI patients.
+		To capture temporal dependencies, we train a Transformer-based sequence architecture to learn latent representations of patients'
+		HRV evolutions. Gaussian mixture modeling of these embeddings identifies three distinct TBI phenotypes.
+	      </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3: CV (Without Portfolio Section + Rendered CV Sheet) -->
+        <!-- ========================================================= -->
+        <section id="view-cv" class="view-panel hidden space-y-5">
+          <h2 class="academic-heading text-2xl sm:text-3xl font-bold section-rule">Curriculum Vitae</h2>
+
+          <!-- Clean CV Document Preview matching reference sheet framing (no Portfolio section) -->
+          <div class="cv-sheet rounded-sm p-5 sm:p-8 md:p-10 text-gray-800 space-y-6">
+
+            <!-- CV Header -->
+            <div class="text-center border-b border-gray-300 pb-4">
+              <h3 class="text-xl sm:text-2xl font-bold tracking-wide text-gray-900 uppercase">Andy Wang</h3>
+              <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                awang124@jh.edu &bull; (443) 465-1358 &bull; awang124.github.io
+              </p>
+            </div>
+
+            <!-- Education -->
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-900 border-b border-gray-800 pb-1 mb-3">
+                Education
+              </h4>
+              <div class="space-y-3 text-xs sm:text-sm">
+                <div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between font-semibold text-gray-900">
+                    <span>Johns Hopkins University</span>
+                    <span class="font-normal text-gray-800">Aug. 2026 &ndash; Expected May 2027</span>
+                  </div>
+                  <div class="text-gray-800">M.S.E. in Applied Mathematics and Statistics</div>
+                  <div class="text-gray-800">
+                    <span class="italic">Thesis:</span> Large Deformation Diffeomorphisms for Nonstationary Spatial Gaussian Process Regression<br>
+                    <span class="italic">Advisor:</span> Dr. Sergey Kushnarev
+                  </div>
+                </div>
+                <div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between font-semibold text-gray-900">
+                    <span>Johns Hopkins University</span>
+                    <span class="font-normal text-gray-800">Aug. 2023 &ndash; Expected May 2027</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between text-gray-800">
+                    <span>B.S. in Applied Mathematics and Statistics, Second Major in Computer Science</span>
+                    <span class="font-normal text-gray-800">GPA: 3.83 / 4.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Preprints -->
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-900 border-b border-gray-800 pb-1 mb-3">
+                Preprints
+              </h4>
+              <p class="text-xs sm:text-sm text-gray-800">
+		<a href="https://arxiv.org/abs/2611.39873" style="color: blue;" target="_blank" rel="noopener noreferrer">[Link]</a>.
+                Wang, A. and Micheli, M. (2026). Probabilistic Pyramidal Optical Flow via Iterated Extended Kalman Filtering over Image Resolutions. arXiv.
+              </p>
+            </div>
+
+            <!-- Conferences -->
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-900 border-b border-gray-800 pb-1 mb-3">
+                Conferences
+              </h4>
+              <ul class="space-y-2 text-xs sm:text-sm text-gray-800">
+                <li>
+                  Wang, A. (2026, Apr. 28). Is Seeing Really Believing? A Probabilistic Framework for Confident Optical Flow. [Poster presentation]. Engineering Design Day, Johns Hopkins University, Baltimore, MD.
+                </li>
+                <li>
+                  Wang, A., Ahuja, H., and Peery, J. (2026, Apr. 28). PitchVision: Automated Detection of Baseball Pitch Tips via Pose Estimation and Statistical Modeling. [Poster presentation]. Engineering Design Day, Johns Hopkins University, Baltimore, MD.
+                </li>
+                <li>
+                  Wang, A. (2026, Mar. 29). Is Seeing Really Believing? A Probabilistic Framework for Confident Optical Flow. [Oral presentation]. MATRX, Johns Hopkins University, Baltimore, MD.
+                </li>
+                <li>
+                  Rapuri, S., Rupp, S., and Wang, A. (2025, May 1). Traumatic Brain Injury Phenotype Discovery via Heart-Rate Variability Time Series Clustering. [Oral presentation]. DREAMS, Johns Hopkins University, Baltimore, MD.
+                </li>
+              </ul>
+            </div>
+
+            <!-- Research Experience -->
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-900 border-b border-gray-800 pb-1 mb-3">
+                Research Experience
+              </h4>
+              <div class="space-y-4 text-xs sm:text-sm">
+                <div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between font-semibold text-gray-900">
+                    <span>Master&rsquo;s Thesis Research</span>
+                    <span class="font-normal text-gray-700">Aug. 2026 &ndash; Expected May 2027</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between italic text-gray-700 mb-1">
+                    <span>Advisor: Dr. Sergey Kushnarev</span>
+                    <span class="not-italic">Johns Hopkins University, Baltimore MD</span>
+                  </div>
+                  <ul class="list-disc pl-5 space-y-1 text-gray-800">
+                    <li>Formulating generative spatial model coupling large deformation diffeomorphic metric mapping (LDDMM) with stationary Gaussian process (GP) to model nonstationary covariance structures.</li>
+                    <li>Employing GP priors on initial momenta to enable full Bayesian inference over domain warpings.</li>
+                    <li>Developing variational inference algorithm leveraging geodesic shooting and adjoint gradient method to approximate intractable posterior over deformations and kernel hyperparameters.</li>
+                    <li>Designing practical diagnostics to mitigate parameter nonidentifiability during inference.</li>
+                    <li>Validating model performance against existing approaches on real geographic datasets.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between font-semibold text-gray-900">
+                    <span>Undergraduate Research</span>
+                    <span class="font-normal text-gray-700">Aug. 2025 &ndash; Dec. 2026</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between italic text-gray-700 mb-1">
+                    <span>Advisor: Dr. Mario Micheli</span>
+                    <span class="not-italic">Johns Hopkins University, Baltimore MD</span>
+                  </div>
+                  <ul class="list-disc pl-5 space-y-1 text-gray-800">
+                    <li>Developed novel uncertainty-aware optical flow framework exploiting pyramidal estimation structure to model motion stochasticity and measure confidence for safety-critical applications.</li>
+                    <li>Formulated Bayesian optical flow by integrating Lucas-Kanade and Farneb&auml;ck algorithms with iterated extended Kalman filtering across image resolutions.</li>
+                    <li>Designed nonlinear measurement models using intensity and gradient constancy residuals; dynamically computed measurement noise covariance, reducing estimation error by 13%.</li>
+                    <li>Implemented methods on GPU with Python and C++, achieving sub-frame latency.</li>
+                    <li>Reduced Sintel AEPE from 20.6px to 7.8px, KITTI F1 from 53.1% to 43.6%.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between font-semibold text-gray-900">
+                    <span>Undergraduate Research</span>
+                    <span class="font-normal text-gray-700">Aug. 2025 &ndash; May 2026</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between italic text-gray-700 mb-1">
+                    <span>Sports Analytics Research Group</span>
+                    <span class="not-italic">Johns Hopkins University, Baltimore MD</span>
+                  </div>
+                  <ul class="list-disc pl-5 space-y-1 text-gray-800">
+                    <li>Developed end-to-end automatic pitch tipping detection framework from biomechanical markers.</li>
+                    <li>Implemented pose estimation by fine-tuning YOLOv8 architectures with PyTorch to extract pitcher motion descriptors; engineered 77 features from limb positions, angles, and accelerations.</li>
+                    <li>Predicted pitch type via logistic regression and decision tree classification on 200 videos; utilized additive noise and temporal resampling to augment data and improve accuracy from 63% to 72%.</li>
+                    <li>Identified and ranked pitch type predictors by synthesizing Mann-Whitney U-Test p-values, logistic regression coefficient magnitudes, and decision tree Gini impurity reductions.</li>
+                    <li>Implemented Python web application for tip detection and visualization on user-uploaded videos.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between font-semibold text-gray-900">
+                    <span>Undergraduate Research</span>
+                    <span class="font-normal text-gray-700">Aug. 2024 &ndash; May 2025</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between italic text-gray-700 mb-1">
+                    <span>Laboratory of Computational Intensive Care Medicine</span>
+                    <span class="not-italic">Johns Hopkins University, Baltimore MD</span>
+                  </div>
+                  <ul class="list-disc pl-5 space-y-1 text-gray-800">
+                    <li>Distinguished physiological phenotypes in traumatic brain injury patients using heart-rate variability (HRV) features to improve clinical outcome prediction and treatment personalization.</li>
+                    <li>Queried 400 million MIMIC-III PostgreSQL records, extracting vital sign and electrocardiogram data for 350 patients; engineered Python pipeline to clean signals and compute 32 HRV features.</li>
+                    <li>Implemented Transformer-based architecture to generate latent HRV time series representations; fitted Gaussian mixture model to identify three HRV clusters.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Teaching Experience -->
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-900 border-b border-gray-800 pb-1 mb-3">
+                Teaching Experience
+              </h4>
+              <div class="space-y-3 text-xs sm:text-sm">
+                <div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between font-semibold text-gray-900">
+                    <span>Teaching Assistant</span>
+                    <span class="font-normal text-gray-700">Jan. 2026 &ndash; Present</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between italic text-gray-700 mb-1">
+                    <span>Department of Applied Mathematics and Statistics</span>
+                    <span class="not-italic">Johns Hopkins University, Baltimore MD</span>
+                  </div>
+                  <ul class="list-disc pl-5 space-y-1 text-gray-800">
+                    <li>Bayesian Statistics (Fall 2026): held weekly office hours and graded assignments for ~70 undergraduate and graduate students.</li>
+                    <li>Stochastic Processes (Spring 2026): led weekly recitations, synthesizing lecture material into structured review sessions and working through curated exercises with ~25 students.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between font-semibold text-gray-900">
+                    <span>Course Assistant</span>
+                    <span class="font-normal text-gray-700">Aug. 2024 &ndash; May 2025</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:justify-between italic text-gray-700 mb-1">
+                    <span>Department of Computer Science</span>
+                    <span class="not-italic">Johns Hopkins University, Baltimore MD</span>
+                  </div>
+                  <ul class="list-disc pl-5 space-y-1 text-gray-800">
+                    <li>Gateway Computing: Python (Fall 2024, Spring 2025): conducted biweekly programming workshops for ~50 students, providing project guidance and debugging support.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Relevant Coursework -->
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-900 border-b border-gray-800 pb-1 mb-3">
+                Relevant Coursework
+              </h4>
+              <div class="space-y-1.5 text-xs sm:text-sm text-gray-800">
+                <p>
+                  <span class="font-semibold text-gray-900">Statistics &amp; Probability:</span>
+                  Statistical Theory I (700-Level, In Progress), Point Processes &amp; Stochastic Geometry (700-Level, In Progress), Bayesian Statistics, Time Series Analysis, Honors Mathematical Statistics, Stochastic Processes, Probability
+                </p>
+                <p>
+                  <span class="font-semibold text-gray-900">Machine Learning &amp; Computer Vision:</span>
+                  Machine Learning I (700-Level, In Progress), Learning-Based Vision, Mathematical Image Analysis, Machine Learning: Deep Learning
+                </p>
+              </div>
+            </div>
+
+            <!-- Technical Skills -->
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-900 border-b border-gray-800 pb-1 mb-3">
+                Technical Skills
+              </h4>
+              <div class="space-y-1.5 text-xs sm:text-sm text-gray-800">
+                <p>
+                  <span class="font-semibold text-gray-900">Programming:</span>
+                  Python (PyTorch, Scikit-Learn, OpenCV), R, C/C++
+                </p>
+                <p>
+                  <span class="font-semibold text-gray-900">Tools &amp; Workflow:</span>
+                  SQL, CUDA, Git, Linux, LaTeX
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Non-blocking Status Notification Banner (replaces alert()) -->
+  <div
+    id="status-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 max-w-sm bg-gray-900 text-white text-xs sm:text-sm px-4 py-3 rounded-md shadow-lg opacity-0 pointer-events-none translate-y-2"
+  ></div>
+
+  <script>
+    /**
+     * Switches the active academic view ('home', 'research', 'cv')
+     * and updates navigation tab states and URL hash smoothly.
+     * @param {string} viewName
+     */
+    function switchView(viewName) {
+      try {
+        const validViews = ['home', 'research', 'cv'];
+        const targetView = validViews.includes(viewName) ? viewName : 'home';
+
+        // Toggle visibility of section panels
+        const panels = document.querySelectorAll('.view-panel');
+        panels.forEach((panel) => {
+          panel.classList.add('hidden');
+        });
+
+        const activePanel = document.getElementById('view-' + targetView);
+        if (activePanel) {
+          activePanel.classList.remove('hidden');
+        }
+
+        // Update active state on top navigation buttons
+        const navButtons = document.querySelectorAll('.nav-btn');
+        navButtons.forEach((btn) => {
+          if (btn.dataset.nav === targetView) {
+            btn.classList.add('active');
+            btn.setAttribute('aria-current', 'page');
+          } else {
+            btn.classList.remove('active');
+            btn.removeAttribute('aria-current');
+          }
+        });
+
+        // Update hash without triggering extra scroll jumps if already at top
+        if (window.location.hash !== '#' + targetView) {
+          history.replaceState(null, '', '#' + targetView);
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        console.error('Error switching view:', err);
+      }
+    }
+
+    /**
+     * Displays a clean non-blocking status toast for placeholder links
+     * until final external URLs are plugged in.
+     * @param {string} message
+     */
+    let toastTimeout = null;
+    function notifyResource(message) {
+      try {
+        const toast = document.getElementById('status-toast');
+        if (!toast) return;
+
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimeout) {
+          clearTimeout(toastTimeout);
+        }
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+        }, 3200);
+      } catch (err) {
+        console.error('Notification error:', err);
+      }
+    }
+
+    // Initialize active tab based on URL hash on load
+    document.addEventListener('DOMContentLoaded', () => {
+      const initialHash = window.location.hash ? window.location.hash.replace('#', '') : 'home';
+      switchView(initialHash);
+    });
+  </script>
+</body>
+</html>
